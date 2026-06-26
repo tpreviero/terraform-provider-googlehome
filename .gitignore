@@ -1,0 +1,14 @@
+# Built provider binary
+/terraform-provider-googlehome
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Local credentials / overrides
+*.tfvars
+!example.tfvars
+.terraformrc

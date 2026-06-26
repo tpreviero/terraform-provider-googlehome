@@ -1,0 +1,22 @@
+# Local development override for the googlehome provider.
+#
+# Copy this to ~/.terraformrc (or point the TF_CLI_CONFIG_FILE env var at it) so Terraform
+# uses the locally built binary instead of trying to download from a registry.
+#
+#   make install                 # installs to $GOBIN (default ~/go/bin)
+#   export TF_CLI_CONFIG_FILE=$PWD/.terraformrc.example
+#   cd examples/indahouse && terraform plan
+#
+# With dev_overrides you do NOT run `terraform init` for this provider (and Terraform will
+# print a warning reminding you the override is active — that's expected).
+#
+# IMPORTANT: replace the path below with YOUR install dir. Find it with:
+#   go env GOBIN GOPATH   # → ${GOBIN:-$GOPATH/bin}, e.g. /home/you/go/bin on Linux
+# The "tpreviero/googlehome" key is the provider source address and stays as-is.
+
+provider_installation {
+  dev_overrides {
+    "tpreviero/googlehome" = "/Users/tpreviero/go/bin"
+  }
+  direct {}
+}
